@@ -1,37 +1,16 @@
+import json
+from pathlib import Path
+
 from nuzlocke.models import PokemonType
 
-TYPE_CHART = {
-    PokemonType.WATER: {
-        PokemonType.FIRE: 2.0,
-        PokemonType.ROCK: 2.0,
-        PokemonType.GROUND: 2.0,
-        PokemonType.GRASS: 0.5,
-        PokemonType.WATER: 0.5,
-        PokemonType.DRAGON: 0.5
-    },
-    PokemonType.FIRE: {
-        PokemonType.BUG: 2.0,
-        PokemonType.GRASS: 2.0,
-        PokemonType.ICE: 2.0,
-        PokemonType.STEEL: 2.0,
-        PokemonType.DRAGON: 0.5,
-        PokemonType.FIRE: 0.5,
-        PokemonType.ROCK: 0.5,
-        PokemonType.WATER: 0.5,
-    },
-    PokemonType.GRASS: {
-        PokemonType.WATER: 2.0,
-        PokemonType.GROUND: 2.0,
-        PokemonType.ROCK: 2.0,
-        PokemonType.FIRE: 0.5,
-        PokemonType.GRASS: 0.5,
-        PokemonType.POISON: 0.5,
-        PokemonType.FLYING: 0.5,
-        PokemonType.BUG: 0.5,
-        PokemonType.DRAGON: 0.5,
-        PokemonType.STEEL: 0.5
-    }
-}
+DATA_PATH = Path(__file__).resolve().parents[2] / "data" / "type_chart_gen3.json"
+
+def load_type_chart() -> dict[PokemonType, dict[PokemonType, float]]:
+    with open(DATA_PATH) as f:
+        raw = json.load(f)
+    return { PokemonType(atk): { PokemonType(dfn): f for dfn, f in row.items() } for atk, row in raw.items() }
+
+TYPE_CHART = load_type_chart()
 
 def type_multiplier(move_type: PokemonType, defender_types: list[PokemonType]) -> float:
     result = 1.0
