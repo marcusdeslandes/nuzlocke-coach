@@ -44,3 +44,21 @@ def get_gen3_relations(data: dict) -> dict:
     if best_relation is not None:
         return best_relation
     return data["damage_relations"]
+
+def build_type_chart() -> dict[PokemonType, dict[PokemonType, float]]:
+    valid_types = {t.value for t in PokemonType}
+    chart = {}
+    for attacker in PokemonType:
+        data = fetch_type(attacker.value)
+        relations = get_gen3_relations(data)
+        chart[attacker] = {}
+        for key, factor in [
+            ("double_damage_to", 2.0),
+            ("half_damage_to", 0.5),
+            ("no_damage_to", 0.0),
+        ]:
+            for entry in relations[key]:
+                if entry["name"] not in valid_types:
+                    continue
+                chart[attacker][PokemonType(entry["name"])] = factor
+    return chart
