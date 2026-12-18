@@ -1,6 +1,7 @@
 import httpx 
 from nuzlocke.models import Species, BaseStats, PokemonType
 
+#Busca a especie
 def fetch_species(name: str) -> Species:
     response = httpx.get(f"https://pokeapi.co/api/v2/pokemon/{name.lower()}")
     response.raise_for_status()
@@ -9,8 +10,10 @@ def fetch_species(name: str) -> Species:
     #tipos
     type_names = [entry["type"]["name"] for entry in data["types"]]
 
+    #stats
     stats_by_name = {entry["stat"]["name"].replace("-", "_"): entry["base_stat"] for entry in data["stats"]}
 
+    #abilities
     abilities_by_name = [entry["ability"]["name"] for entry in data["abilities"] if not entry["is_hidden"]]
 
     return Species(
@@ -20,3 +23,24 @@ def fetch_species(name: str) -> Species:
         base_stats=stats_by_name,
         abilities=abilities_by_name
     )
+
+def fetch_type(name: str) -> dict:
+    response = httpx.get(f"https://pokeapi.co/api/v2/type/{name.lower()}")
+    response.raise_for_status()
+    data = response.json()
+
+    return data
+
+
+def get_gen3_relations(data: dict) -> dict:
+    best_gen = None
+    best_relation = None
+    for entry in data["past_damage_relations"]:
+        gen = int(entry["generation"]["url"].rstrip("/").split("/")[-1])
+        if gen >= 3 and(best_gen is None or gen < best_gen):
+            best_gen = gen
+            best_relation = entry["damage_relations"]
+
+    if best_relation is not None:
+        return best_relation
+    return data["damage_relations"]
