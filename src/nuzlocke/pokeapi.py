@@ -11,7 +11,7 @@ def fetch_species(name: str) -> Species:
 
     stats_by_name = {entry["stat"]["name"].replace("-", "_"): entry["base_stat"] for entry in data["stats"]}
 
-    abilities_by_name = [entry["ability"]["name"] for entry in data["abilities"]]
+    abilities_by_name = [entry["ability"]["name"] for entry in data["abilities"] if not entry["is_hidden"]]
 
     return Species(
         id=data["id"],
