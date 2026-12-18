@@ -28,4 +28,4 @@ def save_type_chart(chart, path="data/type_chart_gen3.json"):
         json.dump(serializable, f, indent=2)
 
 chart = build_type_chart()
-save_type_chart(chart)
+# save_type_chart(chart)
