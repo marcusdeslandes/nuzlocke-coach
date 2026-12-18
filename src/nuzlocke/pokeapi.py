@@ -1,5 +1,5 @@
 import httpx 
-from nuzlocke.models import Species, BaseStats, PokemonType
+from nuzlocke.models import Species, BaseStats, PokemonType, Move
 
 #Busca a especie
 def fetch_species(name: str) -> Species:
@@ -62,3 +62,19 @@ def build_type_chart() -> dict[PokemonType, dict[PokemonType, float]]:
                     continue
                 chart[attacker][PokemonType(entry["name"])] = factor
     return chart
+
+def fetch_move(name: str) -> Move:
+    response = httpx.get(f"https://pokeapi.co/api/v2/move/{name.lower()}")
+    response.raise_for_status()
+    data = response.json()
+
+    meta = data["meta"] or {}
+
+    return Move(
+        name=data["name"],
+        type=data["type"]["name"],
+        power=data["power"],
+        accuracy=data["accuracy"],
+        pp=data["pp"],
+        critical_rate=meta.get("crit_rate", 0)
+    )
