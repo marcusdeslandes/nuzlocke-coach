@@ -43,8 +43,8 @@ SPECIAL_TYPES = {
     PokemonType.DARK
 }
 
-def gen3_category(move_type: PokemonType, power: int | None) -> MoveCategory:
-    if power is None:
+def gen3_category(move_type: PokemonType, is_status:bool) -> MoveCategory:
+    if is_status:
         return MoveCategory.STATUS
     if move_type in SPECIAL_TYPES:
         return MoveCategory.SPECIAL
@@ -76,10 +76,11 @@ class Move(BaseModel):
     accuracy: int | None = Field(default=None, ge=0, le=100)
     pp: int = Field(ge=0)
     critical_rate: int
+    is_status: bool = False
 
     @property
     def category(self) -> MoveCategory:
-        return gen3_category(self.type, self.power)
+        return gen3_category(self.type, self.is_status)
 
 class Species(BaseModel):
     id: int

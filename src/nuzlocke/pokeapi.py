@@ -85,8 +85,6 @@ def apply_gen3_values(data: dict) -> dict:
     later_entries = [e for e in data["past_values"] if get_group_id(e) > EMERALD_GROUP]
     later_entries = sorted(later_entries, key=get_group_id)
 
-    print(data["name"], [get_group_id(e) for e in later_entries])
-
     for field in ["power", "accuracy", "pp", "type"]:
         for entry in later_entries:
             old_value = entry[field]
@@ -111,5 +109,6 @@ def fetch_move(name: str) -> Move:
         power=gen3["power"],
         accuracy=gen3["accuracy"],
         pp=gen3["pp"],
-        critical_rate=meta.get("crit_rate", 0)
+        critical_rate=meta.get("crit_rate", 0),
+        is_status=data["damage_class"]["name"] == "status"
     )
