@@ -69,10 +69,6 @@ def get_group_id(entry: dict) -> int:
     url = entry["version_group"]["url"]
     return int(url.rstrip("/").split("/")[-1])
 
-data = httpx.get("https://pokeapi.co/api/v2/move/tackle").json()
-for entry in data["past_values"]:
-    print(get_group_id(entry))
-
 def apply_gen3_values(data: dict) -> dict:
     # começa com os valores atuais
     values = {

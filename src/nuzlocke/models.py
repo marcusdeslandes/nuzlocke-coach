@@ -1,4 +1,4 @@
-from pydantic import BaseModel, Field
+from pydantic import BaseModel, Field, model_validator
 from enum import Enum
 
 class PokemonType(str, Enum):
@@ -75,7 +75,7 @@ class Move(BaseModel):
     power: int | None = Field(default=None, ge=0)
     accuracy: int | None = Field(default=None, ge=0, le=100)
     pp: int = Field(ge=0)
-    critical_rate: int
+    critical_rate: int = Field(ge=0, le=4)
     is_status: bool = False
 
     @property
@@ -94,7 +94,13 @@ class Pokemon(BaseModel):
     nickname: str | None = None
     level: int = Field(ge=1, le=100)
     current_hp: int = Field(ge=0)
-    max_hp: int = Field(ge=0)
+    max_hp: int = Field(ge=1)
     ability: str
     moves: list[Move] = Field(max_length=4)
-    status_condition: StatusCondition | None
+    status_condition: StatusCondition | None = None
+
+    @model_validator(mode="after")
+    def check_hp(self):
+        if self.current_hp > self.max_hp:
+            raise ValueError("current_hp cannot be greater than max_hp!")
+        return self
