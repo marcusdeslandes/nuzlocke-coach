@@ -1,11 +1,25 @@
 import httpx 
 from nuzlocke.models import Species, BaseStats, PokemonType, Move
 
-#Busca a especie
-def fetch_species(name: str) -> Species:
-    response = httpx.get(f"https://pokeapi.co/api/v2/pokemon/{name.lower()}")
+import json
+from pathlib import Path
+
+CACHE_DIR = Path(__file__).resolve().parents[2] / "data" / "cache"
+def cached_get(kind: str, name: str) -> dict:
+    path = CACHE_DIR / kind / f"{name.lower()}.json"
+    if path.exists():
+        return json.loads(path.read_text())
+    response = httpx.get(f"https://pokeapi.co/api/v2/{kind}/{name.lower()}")
     response.raise_for_status()
     data = response.json()
+
+    path.parent.mkdir(parents=True, exist_ok=True)
+    path.write_text(json.dumps(data))
+    return data
+
+#Busca a especie
+def fetch_species(name: str) -> Species:
+    data = cached_get("pokemon", name)
 
     #tipos
     type_names = [entry["type"]["name"] for entry in data["types"]]
@@ -25,9 +39,7 @@ def fetch_species(name: str) -> Species:
     )
 
 def fetch_type(name: str) -> dict:
-    response = httpx.get(f"https://pokeapi.co/api/v2/type/{name.lower()}")
-    response.raise_for_status()
-    data = response.json()
+    data = cached_get("type", name)
 
     return data
 
@@ -92,9 +104,7 @@ def apply_gen3_values(data: dict) -> dict:
     return values
 
 def fetch_move(name: str) -> Move:
-    response = httpx.get(f"https://pokeapi.co/api/v2/move/{name.lower()}")
-    response.raise_for_status()
-    data = response.json()
+    data = cached_get("move", name)
 
     meta = data["meta"] or {}
     gen3 = apply_gen3_values(data)

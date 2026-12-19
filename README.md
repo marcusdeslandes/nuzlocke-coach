@@ -71,7 +71,7 @@ from nuzlocke.pokeapi import build_type_chart
 - [x] Gen 3 type chart and effectiveness calculator
 - [x] Moves from PokeAPI
 - [x] Gen 3 move corrections (`past_values`) and physical/special split by type
-- [ ] Local cache for API data
+- [x] Local cache for API data
 - [ ] Gym leader, rival and Elite Four teams for Emerald
 - [ ] Nuzlocke rules engine (first encounter per route, permadeath, level caps)
 - [ ] Damage and risk estimation, including critical hit rates
