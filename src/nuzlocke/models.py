@@ -27,7 +27,29 @@ class StatusCondition(str, Enum):
     POISON = "poison"
     BADLY_POISON = "badly poisoned"
     SLEEP = "sleep"
+class MoveCategory(str, Enum):
+    PHYSICAL = "physical"
+    SPECIAL = "special"
+    STATUS = "status"
 
+SPECIAL_TYPES = {
+    PokemonType.FIRE,
+    PokemonType.WATER,
+    PokemonType.GRASS,
+    PokemonType.ELECTRIC,
+    PokemonType.PSYCHIC,
+    PokemonType.ICE,
+    PokemonType.DRAGON,
+    PokemonType.DARK
+}
+
+def gen3_category(move_type: PokemonType, power: int | None) -> MoveCategory:
+    if power is None:
+        return MoveCategory.STATUS
+    if move_type in SPECIAL_TYPES:
+        return MoveCategory.SPECIAL
+    return MoveCategory.PHYSICAL
+    
 class BaseStats(BaseModel):
     hp: int
     attack: int
@@ -55,6 +77,10 @@ class Move(BaseModel):
     pp: int = Field(ge=0)
     critical_rate: int
 
+    @property
+    def category(self) -> MoveCategory:
+        return gen3_category(self.type, self.power)
+
 class Species(BaseModel):
     id: int
     name: str
@@ -71,4 +97,3 @@ class Pokemon(BaseModel):
     ability: str
     moves: list[Move] = Field(max_length=4)
     status_condition: StatusCondition | None
-

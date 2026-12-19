@@ -10,10 +10,12 @@ from nuzlocke.pokeapi import fetch_species, fetch_move
 # print(pokemon.model_dump_json(indent=2))
 # print("Total: ", pokemon.base_stats.total)
 
-print(fetch_move("tackle"))
-print(fetch_move("slash"))
-print(fetch_move("bite"))
-print(fetch_move("growl"))
+print(fetch_move("tackle").category)
+print(fetch_move("bite").category)
+print(fetch_move("flamethrower").category)
+print(fetch_move("growl").category)
+print(fetch_move("crunch").category)
+print(fetch_move("seismic-toss").category)
 
 # for name in ["tackle", "slash", "bite"]:
 #     data = httpx.get(f"https://pokeapi.co/api/v2/move/{name}").json()
