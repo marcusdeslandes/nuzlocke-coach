@@ -1,7 +1,12 @@
 from pydantic import BaseModel, Field, model_validator
 from enum import Enum
 
+# ----------------------------------------------------------------------------
+# ENUMS: conjuntos fechados de valores. O Pyandic recusa qualquer valor que
+# não esteja na lista (ex: "agua" é rejeitado, só "water" passa).
+# Os valores são em inglês porque são iguais aos que a PokeAPI devolve.
 class PokemonType(str, Enum):
+    """Os 17 tipos da Gen 3 (Nâo existe Fairy)"""
     NORMAL = "normal"
     FIGHTING = "fighting"
     FLYING = "flying"
@@ -20,7 +25,22 @@ class PokemonType(str, Enum):
     DRAGON = "dragon"
     DARK = "dark"
 
+
+class StatusCondition(str, Enum):
+    """Condições que ficam salavs no Pokemon, mesmo fora da batalha.
+    As voláteis (confusão, flinch...) só existem em batalha e ficam de fora"""
+    BURN = "burn"
+    FREEZE = "freeze"
+    PARALYSIS = "paralysis"
+    POISON = "poison"
+    BADLY_POISON = "badly poisoned"
+    SLEEP = "sleep"
+class MoveCategory(str, Enum):
+    PHYSICAL = "physical" # usa Attack e Defense
+    SPECIAL = "special" # usa Sp. Attack e Sp. Defense
+    STATUS = "status" # não causa dano
 class Nature(str, Enum):
+    """As 25 naturezas. Cada uma (menos 5 neutras) sobe um stat 10% e desce outro"""
     HARDY = "hardy"
     LONELY = "lonely"
     BRAVE = "brave"
@@ -47,18 +67,8 @@ class Nature(str, Enum):
     CAREFUL = "careful"
     QUIRKY = "quirky"
 
-class StatusCondition(str, Enum):
-    BURN = "burn"
-    FREEZE = "freeze"
-    PARALYSIS = "paralysis"
-    POISON = "poison"
-    BADLY_POISON = "badly poisoned"
-    SLEEP = "sleep"
-class MoveCategory(str, Enum):
-    PHYSICAL = "physical"
-    SPECIAL = "special"
-    STATUS = "status"
-
+# Na Gen 3, a categoria fisica/especial depende só do TIPO do golpe.
+# (Nos jogos modernos depende do golpe, por isso nã usamos o dado da API)
 SPECIAL_TYPES = {
     PokemonType.FIRE,
     PokemonType.WATER,
@@ -68,16 +78,19 @@ SPECIAL_TYPES = {
     PokemonType.ICE,
     PokemonType.DRAGON,
     PokemonType.DARK
+    # ... (Os 8 tipos especiais)
 }
 
 def gen3_category(move_type: PokemonType, is_status:bool) -> MoveCategory:
-    if is_status:
+    """Devolve a categoria do golpe pelas regras da Gen #"""
+    if is_status:                       # golpes como Growl não causam dano
         return MoveCategory.STATUS
-    if move_type in SPECIAL_TYPES:
+    if move_type in SPECIAL_TYPES:      # tipo especial -> golpe especial
         return MoveCategory.SPECIAL
-    return MoveCategory.PHYSICAL
+    return MoveCategory.PHYSICAL        # todo o resto é fisico
     
 class BaseStats(BaseModel):
+    """Os 6 stats base de uma ESPÉCIE (iguais para todo Mudkip do mundo)"""
     hp: int
     attack: int
     defense: int
@@ -87,6 +100,8 @@ class BaseStats(BaseModel):
 
     @property
     def total(self) -> int:
+        # Calculado na hora (e não guardado) para nunca ficar desuatalizado.
+        # Usa-se assim: stats.total (sem parenteses)
         return(
             self.hp +
             self.attack +
@@ -97,12 +112,17 @@ class BaseStats(BaseModel):
         )
 
 class Move(BaseModel):
+    """Um golpe, ja´com os valores da Gen 3"""
     name: str
     type: PokemonType
+    # power/accuracy podem ser None: Growl não tem poder, Swift nunca erra.
     power: int | None = Field(default=None, ge=0)
     accuracy: int | None = Field(default=None, ge=0, le=100)
     pp: int = Field(ge=0)
+    # Estágio de Crítico (0 a 4), não uma porcentagem.
+    # Gen 3: 0 = 1/16, 1 = 1/8, 2 = 1/4, 3 = 1/3, 4 = 1/2
     critical_rate: int = Field(ge=0, le=4)
+    # Guardamos só se é golpe de status; a categoria é CALCULADA abaixo.
     is_status: bool = False
 
     @property
@@ -110,17 +130,19 @@ class Move(BaseModel):
         return gen3_category(self.type, self.is_status)
 
 class Species(BaseModel):
+    """Dados de uma espécie (o que a PokeAPI fornece)"""
     id: int
     name: str
-    types: list[PokemonType]
+    types: list[PokemonType]        # 1 ou 2 tipos
     base_stats: BaseStats
-    abilities: list[str]
+    abilities: list[str]            # só as não ocultas (ocultas não existiam na Gen 3)
 
 class Pokemon(BaseModel):
+    """O SEU Pokémon: uma espécie + os dados individuais (nível, HP, golpes ...)"""
     species: Species
     nickname: str | None = None
     level: int = Field(ge=1, le=100)
-    current_hp: int = Field(ge=0)
+    current_hp: int = Field(ge=0)       # 0 = desmaiado (em Nuzlocke, morto)
     max_hp: int = Field(ge=1)
     ability: str
     moves: list[Move] = Field(max_length=4)
@@ -128,6 +150,8 @@ class Pokemon(BaseModel):
 
     @model_validator(mode="after")
     def check_hp(self):
+        # Field valida Um campo por vez. Esta regra envolve DOIS campos,
+        # então precisa de um validador do modelo inteiro.
         if self.current_hp > self.max_hp:
             raise ValueError("current_hp cannot be greater than max_hp!")
-        return self
+        return self     # obrigatório: devolver o próprio objeto
