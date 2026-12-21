@@ -49,6 +49,8 @@ python -m venv .venv
 .venv\Scripts\activate          # Windows
 source .venv/bin/activate       # Linux / macOS
 pip install httpx pydantic
+pip install -e .
+pytest
 ```
 
 Run the experiment scripts from the project root:
