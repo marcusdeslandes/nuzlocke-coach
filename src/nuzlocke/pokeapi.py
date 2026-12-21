@@ -1,9 +1,9 @@
 import json
 from pathlib import Path
 
-import httpx 
+import httpx
 
-from nuzlocke.models import Species, BaseStats, PokemonType, Move
+from nuzlocke.models import BaseStats, Move, PokemonType, Species
 
 # Raiz do projeto: Este arquivo está em src/nuzlocke/, então sobe 2 niveis.
 # usar __file__ faz funcionar de qualquer pasta onde você rode o script.

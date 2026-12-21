@@ -1,9 +1,5 @@
-import sys
-
-# sys.path.insert(0, "src")
-
+from nuzlocke.models import EVs, IVs, Nature
 from nuzlocke.pokeapi import fetch_species
-from nuzlocke.models import Nature, EVs, IVs
 from nuzlocke.stats import calculate_all_stats
 
 mudkip = fetch_species("mudkip")

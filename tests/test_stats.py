@@ -9,6 +9,7 @@ from nuzlocke.stats import (
     nature_modifier,
 )
 
+
 def test_hp_mudkip_level_50():
     assert calculate_hp(base=50, iv=31, ev=0, level=50) == 125
 

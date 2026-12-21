@@ -1,7 +1,8 @@
 import sys
+
 sys.path.insert(0, "src")
 
-from nuzlocke.models import (BaseStats, Move, Species, Pokemon, PokemonType)
+from nuzlocke.models import BaseStats, Move, Pokemon, PokemonType, Species
 
 stats = BaseStats(hp=50, attack=70, defense=50, special_attack=50, special_defense=50, speed=40)
 

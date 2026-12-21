@@ -1,4 +1,4 @@
-from nuzlocke.models import Nature, BaseStats, IVs, EVs
+from nuzlocke.models import BaseStats, EVs, IVs, Nature
 
 # Para cada natureza: (stat que sobe 10%, stat que desce 10%), ou None se neutra.
 # Os nomes dos stats são os mesmos campos do BaseStats. O HP nunca é afetado.

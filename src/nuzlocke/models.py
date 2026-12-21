@@ -1,5 +1,7 @@
-from pydantic import BaseModel, Field, model_validator
 from enum import Enum
+
+from pydantic import BaseModel, Field, model_validator
+
 
 # ----------------------------------------------------------------------------
 # ENUMS: conjuntos fechados de valores. O Pyandic recusa qualquer valor que

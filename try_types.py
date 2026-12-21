@@ -1,11 +1,10 @@
-import json
 import sys
+
 sys.path.insert(0, "src")
 
-from nuzlocke.pokeapi import fetch_type, get_gen3_relations, build_type_chart
-
-from nuzlocke.type_chart import type_multiplier
 from nuzlocke.models import PokemonType as T
+from nuzlocke.pokeapi import fetch_type, get_gen3_relations
+from nuzlocke.type_chart import type_multiplier
 
 print(type_multiplier(T.WATER, [T.FIRE]))
 print(type_multiplier(T.WATER, [T.GRASS]))
