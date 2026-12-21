@@ -1,14 +1,16 @@
 import sys
-import time
-import httpx
 
 sys.path.insert(0, "src")
 
-from nuzlocke.pokeapi import fetch_species, fetch_move, CACHE_DIR, cached_get
-from nuzlocke.models import Pokemon, Nature, EVs, IVs
-from nuzlocke.stats import NATURE_EFFECTS, nature_modifier, calculate_hp, calculate_stat
+from nuzlocke.pokeapi import fetch_species
+from nuzlocke.models import Nature, EVs, IVs
+from nuzlocke.stats import calculate_all_stats
 
-# print(EVs(hp=252, attack=252, defense=6))
-# print(EVs(hp=252, attack=252, defense=7))
-# print(EVs(hp=300))
-print(IVs(hp=32, attack=0, defense=0, special_attack=0, special_defense=0, speed=0))
+mudkip = fetch_species("mudkip")
+ivs = IVs(hp=31, attack=31, defense=31, special_attack=31, special_defense=31, speed=31)
+evs = EVs()
+
+# print(calculate_all_stats(mudkip.base_stats, ivs, evs, 50, Nature.ADAMANT))
+
+evs_high = EVs(hp=252, attack=252)
+print(calculate_all_stats(mudkip.base_stats, ivs, evs_high, 100, Nature.HARDY))

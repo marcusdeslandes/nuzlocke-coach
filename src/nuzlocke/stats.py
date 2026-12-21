@@ -1,4 +1,4 @@
-from nuzlocke.models import Nature
+from nuzlocke.models import Nature, BaseStats, IVs, EVs
 
 # Para cada natureza: (stat que sobe 10%, stat que desce 10%), ou None se neutra.
 # Os nomes dos stats são os mesmos campos do BaseStats. O HP nunca é afetado.
@@ -66,3 +66,20 @@ def calculate_stat(base: int, iv: int, ev: int, level: int, modifier: float) -> 
     core = 2 * base + iv + ev // 4
     raw = core * level // 100 + 5
     return int(raw * modifier)
+
+def calculate_all_stats(base_stats: BaseStats, ivs: IVs, evs: EVs, level: int, nature: Nature) -> BaseStats:
+    hp = calculate_hp(base_stats.hp, ivs.hp, evs.hp, level)
+    attack = calculate_stat(base_stats.attack, ivs.attack, evs.attack, level, nature_modifier(nature, "attack"))
+    defense = calculate_stat(base_stats.defense, ivs.defense, evs.defense, level, nature_modifier(nature, "defense"))
+    special_attack = calculate_stat(base_stats.special_attack, ivs.special_attack, evs.special_attack, level, nature_modifier(nature, "special_attack"))
+    special_defense = calculate_stat(base_stats.special_defense, ivs.special_defense, evs.special_defense, level, nature_modifier(nature, "special_defense"))
+    speed = calculate_stat(base_stats.speed, ivs.speed, evs.speed, level, nature_modifier(nature, "speed"))
+
+    real_stats = BaseStats(
+         hp = hp, 
+         attack = attack, 
+         defense = defense, 
+         special_attack = special_attack, 
+         special_defense = special_defense, 
+         speed = speed)
+    return real_stats
