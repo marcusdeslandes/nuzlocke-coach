@@ -1,6 +1,6 @@
 import sys
 
-sys.path.insert(0, "src")
+# sys.path.insert(0, "src")
 
 from nuzlocke.pokeapi import fetch_species
 from nuzlocke.models import Nature, EVs, IVs
