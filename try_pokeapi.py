@@ -5,16 +5,10 @@ import httpx
 sys.path.insert(0, "src")
 
 from nuzlocke.pokeapi import fetch_species, fetch_move, CACHE_DIR, cached_get
-from nuzlocke.models import Pokemon, Nature
+from nuzlocke.models import Pokemon, Nature, EVs, IVs
 from nuzlocke.stats import NATURE_EFFECTS, nature_modifier, calculate_hp, calculate_stat
 
-print(calculate_hp(50, 31, 0, 50))
-print(calculate_stat(70, 31, 0, 50, 1.0))
-print(calculate_stat(50, 31, 0, 50, 1.0))
-print(calculate_stat(40, 31, 0, 50, 1.0))
-
-print(calculate_stat(70, 31, 0, 50, nature_modifier(Nature.ADAMANT, "attack")))
-print(calculate_stat(50, 31, 0, 50, nature_modifier(Nature.ADAMANT, "special_attack")))
-
-print(calculate_hp(50, 31, 252, 100))
-print(calculate_stat(70, 31, 252, 100, 1.0))
+# print(EVs(hp=252, attack=252, defense=6))
+# print(EVs(hp=252, attack=252, defense=7))
+# print(EVs(hp=300))
+print(IVs(hp=32, attack=0, defense=0, special_attack=0, special_defense=0, speed=0))

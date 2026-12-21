@@ -155,3 +155,26 @@ class Pokemon(BaseModel):
         if self.current_hp > self.max_hp:
             raise ValueError("current_hp cannot be greater than max_hp!")
         return self     # obrigatório: devolver o próprio objeto
+
+class IVs(BaseModel):
+    hp: int = Field(ge=0, le=31)
+    attack: int = Field(ge=0, le=31)
+    defense: int = Field(ge=0, le=31)
+    special_attack: int = Field(ge=0, le=31)
+    special_defense: int = Field(ge=0, le=31)
+    speed: int = Field(ge=0, le=31)
+
+class EVs(BaseModel):
+    hp: int = Field(default=0, ge=0, le=255)
+    attack: int = Field(default=0, ge=0, le=255)
+    defense: int = Field(default=0, ge=0, le=255)
+    special_attack: int = Field(default=0, ge=0, le=255)
+    special_defense: int = Field(default=0, ge=0, le=255)
+    speed: int = Field(default=0, ge=0, le=255)
+
+    @model_validator(mode="after")
+    def check_total(self):
+        total = (self.hp + self.attack + self.defense + self.special_attack + self.special_defense + self.speed)
+        if total > 510:
+            raise ValueError(f"Total EVs ({total}) cannot be greater than 510")
+        return self
