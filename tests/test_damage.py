@@ -1,5 +1,6 @@
-from nuzlocke.models import PokemonType as T
 from nuzlocke.damage import stab_multiplier
+from nuzlocke.models import PokemonType as T
+
 
 def test_stab_applies_when_types_match():
     assert stab_multiplier(T.WATER, [T.WATER]) == 1.5
