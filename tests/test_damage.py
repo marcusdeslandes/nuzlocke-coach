@@ -1,6 +1,6 @@
 import pytest
 
-from nuzlocke.damage import select_stats, stab_multiplier
+from nuzlocke.damage import base_damage, select_stats, stab_multiplier
 from nuzlocke.models import BaseStats, Move
 from nuzlocke.models import PokemonType as T
 
@@ -36,3 +36,11 @@ def test_stab_does_not_apply_for_different_type():
 
 def test_stab_works_with_dual_type_attacker():
     assert stab_multiplier(T.FLYING, [T.FIRE, T.FLYING]) == 1.5
+
+def test_base_damage_level_50():
+    # nivel 50: 2*50//5 + 2 = 22; 22*35*90 = 69300. //70 = 990; // 50 = 19
+    assert base_damage(level=50, power=35, attack=90, defense=70) == 19
+
+def test_base_damage_level_13_truncates():
+    # nivel 13: 2*13//5 + 2 = 5 + 2 = 7 (e não 7,2); 7*40*50 = 14000; //40 = 350; //50 = 7
+    assert base_damage(level=13, power=40, attack=50, defense=40) == 7

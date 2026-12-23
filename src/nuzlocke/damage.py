@@ -14,3 +14,9 @@ def select_stats(move: Move, attacker_stats: BaseStats, defender_stats: BaseStat
     if move.category == MoveCategory.SPECIAL:
         return attacker_stats.special_attack, defender_stats.special_defense
     return attacker_stats.attack, defender_stats.defense
+
+def base_damage(level: int, power: int, attack: int, defense: int) -> int:
+    """Primeira parte da fórmula de dano da Gen 3, antes de burn, +2, STAB etc.
+    Todas as divisões são inteiras(//) como no jogo."""
+    damage = ((2 * level // 5 + 2) * power * attack // defense) // 50
+    return damage
