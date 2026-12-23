@@ -1,6 +1,6 @@
 import pytest
 
-from nuzlocke.damage import base_damage, select_stats, stab_multiplier
+from nuzlocke.damage import base_damage, select_stats, stab_multiplier, damage_will_roll
 from nuzlocke.models import BaseStats, Move
 from nuzlocke.models import PokemonType as T
 
@@ -44,3 +44,6 @@ def test_base_damage_level_50():
 def test_base_damage_level_13_truncates():
     # nivel 13: 2*13//5 + 2 = 5 + 2 = 7 (e não 7,2); 7*40*50 = 14000; //40 = 350; //50 = 7
     assert base_damage(level=13, power=40, attack=50, defense=40) == 7
+
+def test_damage_with_roll():
+    assert damage_will_roll(move="tackle", level=50, attacker_stats=90, defender_stats=70, attacker_types="water", defender_types="normal", roll=100) == 21
