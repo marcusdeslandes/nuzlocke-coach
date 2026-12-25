@@ -1,5 +1,5 @@
 from nuzlocke.models import BaseStats, Move, MoveCategory, PokemonType
-from nuzlocke.type_chart import load_type_chart
+from nuzlocke.type_chart import TYPE_CHART
 
 
 def stab_multiplier(move_type: PokemonType, attacker_types: list[PokemonType]) -> float:
@@ -22,9 +22,7 @@ def base_damage(level: int, power: int, attack: int, defense: int) -> int:
     damage = ((2 * level // 5 + 2) * power * attack // defense) // 50
     return damage
 
-TYPE_CHART = load_type_chart()
-
-def damage_will_roll(
+def damage_with_roll(
         level: int,
         move: Move,
         attacker_stats: BaseStats,
@@ -33,15 +31,17 @@ def damage_will_roll(
         defender_types: list[PokemonType],
         roll: int,
 ) -> int:
-    if move.category == MoveCategory.STATUS:
+    """Dano de um golpe com fator aleatório fixado em `roll` (85 a 100)."""
+
+    if move.category == MoveCategory.STATUS or move.power is None:
         return 0
     attack, defense = select_stats(move, attacker_stats, defender_stats)
     damage = base_damage(level, move.power, attack, defense) + 2
-    if stab_multiplier(attacker_types) == 1.5:
+
+    if stab_multiplier(move.type, attacker_types) == 1.5:
         damage = damage * 15 // 10
+
     for defender_type in defender_types:
-        damage *= TYPE_CHART[move.type].get(defender_type, 1.0)
-        if damage == 0:
-            return damage == 0
-    damage = damage * roll // 100
-    return damage
+        factor = TYPE_CHART[move.type].get(defender_type, 1.0)
+        damage = int(damage * factor)
+    return damage * roll // 100

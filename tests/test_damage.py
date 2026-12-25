@@ -1,6 +1,6 @@
 import pytest
 
-from nuzlocke.damage import base_damage, select_stats, stab_multiplier, damage_will_roll
+from nuzlocke.damage import base_damage, damage_with_roll, select_stats, stab_multiplier
 from nuzlocke.models import BaseStats, Move
 from nuzlocke.models import PokemonType as T
 
@@ -45,5 +45,47 @@ def test_base_damage_level_13_truncates():
     # nivel 13: 2*13//5 + 2 = 5 + 2 = 7 (e não 7,2); 7*40*50 = 14000; //40 = 350; //50 = 7
     assert base_damage(level=13, power=40, attack=50, defense=40) == 7
 
-def test_damage_with_roll():
-    assert damage_will_roll(move="tackle", level=50, attacker_stats=90, defender_stats=70, attacker_types="water", defender_types="normal", roll=100) == 21
+MUDKIP_REAL = BaseStats(
+    hp=125, attack=90, defense=70,
+    special_attack=70, special_defense=70, speed=60,
+)
+TARGET = BaseStats(
+    hp=100, attack=50, defense=70,
+    special_attack=50, special_defense=70, speed=50,
+)
+TACKLE = Move(name="tackle", type="normal", power=35, accuracy=95, pp=35, critical_rate=0)
+WATER_GUN = Move(name="water-gun", type="water", power=40, accuracy=100, pp=25, critical_rate=0)
+GROWL = Move(name="growl", type="normal", pp=40, critical_rate=0, is_status=True)
+
+
+def test_tackle_neutral_max_roll():
+    # base 19 + 2 = 21; sem STAB (Water usando Normal); Normal vs Normal = 1.0
+    assert damage_with_roll(50, TACKLE, MUDKIP_REAL, TARGET, [T.WATER], [T.NORMAL], 100) == 21
+
+
+def test_tackle_neutral_min_roll():
+    # 21 * 85 // 100 = 17
+    assert damage_with_roll(50, TACKLE, MUDKIP_REAL, TARGET, [T.WATER], [T.NORMAL], 85) == 17
+
+
+def test_water_gun_has_stab():
+    # especial: 22*40*70//70//50 = 17; +2 = 19; STAB 19*15//10 = 28
+    assert damage_with_roll(50, WATER_GUN, MUDKIP_REAL, TARGET, [T.WATER], [T.NORMAL], 100) == 28
+
+
+def test_super_effective_against_two_types():
+    # 28 * 2 (Fire) = 56; 56 * 2 (Rock) = 112
+    assert damage_with_roll(50, WATER_GUN, MUDKIP_REAL, TARGET, [T.WATER], [T.FIRE, T.ROCK], 100) == 112
+
+
+def test_immune_target_takes_no_damage():
+    # Normal contra Ghost = 0.0
+    assert damage_with_roll(50, TACKLE, MUDKIP_REAL, TARGET, [T.WATER], [T.GHOST], 100) == 0
+
+
+def test_status_move_deals_no_damage():
+    assert damage_with_roll(50, GROWL, MUDKIP_REAL, TARGET, [T.WATER], [T.NORMAL], 100) == 0
+
+def test_fixed_damage_move_is_not_supported_yet():
+    seismic_toss = Move(name="seismic-toss", type="fighting", pp=20, critical_rate=0)
+    assert damage_with_roll(50, seismic_toss, MUDKIP_REAL, TARGET, [T.WATER], [T.NORMAL], 100) == 0
