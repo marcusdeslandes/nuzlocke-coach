@@ -55,9 +55,9 @@ MUDKIP_REAL = BaseStats(
     hp=125, attack=90, defense=70,
     special_attack=70, special_defense=70, speed=60,
 )
-TARGET = BaseStats(
-    hp=100, attack=50, defense=70,
-    special_attack=50, special_defense=70, speed=50,
+EEVEE_REAL = BaseStats(
+    hp=130, attack=75, defense=70,
+    special_attack=65, special_defense=85, speed=75,
 )
 TACKLE = Move(name="tackle", type="normal", power=35, accuracy=95, pp=35, critical_rate=0)
 WATER_GUN = Move(name="water-gun", type="water", power=40, accuracy=100, pp=25, critical_rate=0)
@@ -66,42 +66,52 @@ GROWL = Move(name="growl", type="normal", pp=40, critical_rate=0, is_status=True
 
 def test_tackle_neutral_max_roll():
     # base 19 + 2 = 21; sem STAB (Water usando Normal); Normal vs Normal = 1.0
-    assert damage_with_roll(50, TACKLE, MUDKIP_REAL, TARGET, [T.WATER], [T.NORMAL], 100) == 21
+    assert damage_with_roll(50, TACKLE, MUDKIP_REAL, EEVEE_REAL, [T.WATER], [T.NORMAL], 100) == 21
 
 
 def test_tackle_neutral_min_roll():
     # 21 * 85 // 100 = 17
-    assert damage_with_roll(50, TACKLE, MUDKIP_REAL, TARGET, [T.WATER], [T.NORMAL], 85) == 17
+    assert damage_with_roll(50, TACKLE, MUDKIP_REAL, EEVEE_REAL, [T.WATER], [T.NORMAL], 85) == 17
 
 
 def test_water_gun_has_stab():
     # especial: 22*40*70//70//50 = 17; +2 = 19; STAB 19*15//10 = 28
-    assert damage_with_roll(50, WATER_GUN, MUDKIP_REAL, TARGET, [T.WATER], [T.NORMAL], 100) == 28
+    assert damage_with_roll(50, WATER_GUN, MUDKIP_REAL, EEVEE_REAL, [T.WATER], [T.NORMAL], 100) == 24
 
 
 def test_super_effective_against_two_types():
     # 28 * 2 (Fire) = 56; 56 * 2 (Rock) = 112
-    assert damage_with_roll(50, WATER_GUN, MUDKIP_REAL, TARGET, [T.WATER], [T.FIRE, T.ROCK], 100) == 112
+    assert damage_with_roll(50, WATER_GUN, MUDKIP_REAL, EEVEE_REAL, [T.WATER], [T.FIRE, T.ROCK], 100) == 96
 
 
 def test_immune_target_takes_no_damage():
     # Normal contra Ghost = 0.0
-    assert damage_with_roll(50, TACKLE, MUDKIP_REAL, TARGET, [T.WATER], [T.GHOST], 100) == 0
+    assert damage_with_roll(50, TACKLE, MUDKIP_REAL, EEVEE_REAL, [T.WATER], [T.GHOST], 100) == 0
 
 
 def test_status_move_deals_no_damage():
-    assert damage_with_roll(50, GROWL, MUDKIP_REAL, TARGET, [T.WATER], [T.NORMAL], 100) == 0
+    assert damage_with_roll(50, GROWL, MUDKIP_REAL, EEVEE_REAL, [T.WATER], [T.NORMAL], 100) == 0
 
 def test_fixed_damage_move_is_not_supported_yet():
     seismic_toss = Move(name="seismic-toss", type="fighting", pp=20, critical_rate=0)
-    assert damage_with_roll(50, seismic_toss, MUDKIP_REAL, TARGET, [T.WATER], [T.NORMAL], 100) == 0
+    assert damage_with_roll(50, seismic_toss, MUDKIP_REAL, EEVEE_REAL, [T.WATER], [T.NORMAL], 100) == 0
 
 def test_tackle_damage_range():
-    assert calculate_damage(50, TACKLE, MUDKIP_REAL, TARGET, [T.WATER], [T.NORMAL]) == (17, 21)
+    assert calculate_damage(50, TACKLE, MUDKIP_REAL, EEVEE_REAL, [T.WATER], [T.NORMAL]) == (17, 21)
 
 def test_water_gun_damage_range():
-    assert calculate_damage(50, WATER_GUN, MUDKIP_REAL, TARGET, [T.WATER], [T.NORMAL]) == (23, 28)
+    assert calculate_damage(50, WATER_GUN, MUDKIP_REAL, EEVEE_REAL, [T.WATER], [T.NORMAL]) == (20, 24)
 
 def test_damage_range_is_ordered():
-    low, high = calculate_damage(50, WATER_GUN, MUDKIP_REAL, TARGET, [T.WATER], [T.NORMAL])
+    low, high = calculate_damage(50, WATER_GUN, MUDKIP_REAL, EEVEE_REAL, [T.WATER], [T.NORMAL])
     assert low <= high
+
+def test_tackle_matches_damage_calculator():
+    # Fonte: calculadora de dano da Gen 3 (Smogon), Mudkip nível 50 (Hardy, IVs 31, EVs 0)
+    # contra Eevee nível 50 (Hardy, IVs 31, EVs 0), sem item nem clima: 17 a 21
+    assert calculate_damage(50, TACKLE, MUDKIP_REAL, EEVEE_REAL, [T.WATER], [T.NORMAL]) == (17, 21)
+
+
+def test_water_gun_matches_damage_calculator():
+    # Mesma fonte e mesmo setup, Water Gun com poder 40 e STAB: 20 a 24
+    assert calculate_damage(50, WATER_GUN, MUDKIP_REAL, EEVEE_REAL, [T.WATER], [T.NORMAL]) == (20, 24)
