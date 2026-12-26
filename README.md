@@ -16,6 +16,23 @@ Pokémon Emerald is a Gen 3 game, but public APIs return the **modern** data. Th
 - **Abilities:** hidden abilities are filtered out (they did not exist in Gen 3).
 - **Moves (planned):** power, accuracy and PP corrected through `past_values`, and the physical/special split derived from the move **type**, as in Gen 3.
 
+## Assumptions about trainer Pokémon
+
+Trainer data (species, levels, moves, held items) comes from Bulbapedia. The hidden
+values that determine a trainer Pokémon's real stats are **assumptions**, not verified data:
+
+- **IVs:** 31 in every stat
+- **EVs:** 0 in every stat
+- **Nature:** neutral (Hardy)
+- **Ability:** the first non-hidden ability of the species
+
+These defaults keep the calculations reproducible. The actual game may use different
+values, so enemy stats can differ by a few points from what this project computes.
+Damage estimates should be read as approximations, not exact predictions.
+
+Verifying the real values against the pret/pokeemerald decompilation
+(`src/data/trainers.h`) is listed in the roadmap.
+
 ## What works today
 
 - Validated data models with Pydantic: `Move`, `Species`, `BaseStats`, `Pokemon`, plus enums for types and status conditions.
@@ -83,6 +100,7 @@ from nuzlocke.pokeapi import build_type_chart
 - [x] Moves from PokeAPI
 - [x] Gen 3 move corrections (`past_values`) and physical/special split by type
 - [x] Local cache for API data
+- [ ] Verify trainer IVs, nature and ability against pokeemerald
 - [ ] Gym leader, rival and Elite Four teams for Emerald
 - [ ] Nuzlocke rules engine (first encounter per route, permadeath, level caps)
 - [ ] Damage and risk estimation, including critical hit rates
