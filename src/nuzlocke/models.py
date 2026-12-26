@@ -180,3 +180,26 @@ class EVs(BaseModel):
         if total > 510:
             raise ValueError(f"Total EVs ({total}) cannot be greater than 510")
         return self
+
+class TrainerRole(str, Enum):
+    GYM_LEADER = "gym_leader"
+    RIVAL = "rival"
+    ELITE_FOUR = "elite_four"
+    CHAMPION = "champion"
+
+class BattleType(str, Enum):
+    SINGLE = "single" 
+    DOUBLE = "double"
+class TrainerPokemon(BaseModel):
+    species: str
+    level: int = Field(ge=1, le=100)
+    moves: list[str] = Field(max_length=4)
+    held_item: str | None = None
+
+class Trainer(BaseModel):
+    name: str
+    role: TrainerRole
+    location: str
+    badge: int | None = Field(default=None, ge=1, le=8)
+    battle_type: BattleType
+    party: list[TrainerPokemon]

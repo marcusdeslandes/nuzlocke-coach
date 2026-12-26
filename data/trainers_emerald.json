@@ -1,0 +1,14 @@
+[
+    {
+        "name": "Roxanne",
+        "role": "gym_leader",
+        "location": "Rustboro City",
+        "badge": 1,
+        "battle_type": "single",
+        "party": [
+            {"species": "geodude", "level": 12, "moves": ["tackle", "defense-curl", "rock-throw", "rock-tomb"]},
+            {"species": "geodude", "level": 12, "moves": ["tackle", "defense-curl", "rock-throw", "rock-tomb"]},
+            {"species": "nosepass", "level": 15, "moves": ["block", "harden", "tackle", "rock-tomb"], "held_item": "oran-berry"}
+        ]
+    }
+]
