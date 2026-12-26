@@ -1,6 +1,12 @@
 import pytest
 
-from nuzlocke.damage import base_damage, damage_with_roll, select_stats, stab_multiplier
+from nuzlocke.damage import (
+    base_damage,
+    calculate_damage,
+    damage_with_roll,
+    select_stats,
+    stab_multiplier,
+)
 from nuzlocke.models import BaseStats, Move
 from nuzlocke.models import PokemonType as T
 
@@ -89,3 +95,13 @@ def test_status_move_deals_no_damage():
 def test_fixed_damage_move_is_not_supported_yet():
     seismic_toss = Move(name="seismic-toss", type="fighting", pp=20, critical_rate=0)
     assert damage_with_roll(50, seismic_toss, MUDKIP_REAL, TARGET, [T.WATER], [T.NORMAL], 100) == 0
+
+def test_tackle_damage_range():
+    assert calculate_damage(50, TACKLE, MUDKIP_REAL, TARGET, [T.WATER], [T.NORMAL]) == (17, 21)
+
+def test_water_gun_damage_range():
+    assert calculate_damage(50, WATER_GUN, MUDKIP_REAL, TARGET, [T.WATER], [T.NORMAL]) == (23, 28)
+
+def test_damage_range_is_ordered():
+    low, high = calculate_damage(50, WATER_GUN, MUDKIP_REAL, TARGET, [T.WATER], [T.NORMAL])
+    assert low <= high

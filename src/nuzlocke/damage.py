@@ -45,3 +45,16 @@ def damage_with_roll(
         factor = TYPE_CHART[move.type].get(defender_type, 1.0)
         damage = int(damage * factor)
     return damage * roll // 100
+
+def calculate_damage(
+        level: int,
+        move: Move,
+        attacker_stats: BaseStats,
+        defender_stats: BaseStats,
+        attacker_types: list[PokemonType],
+        defender_types: list[PokemonType],
+) -> tuple[int, int]:
+    """Devolve (dano mínimo, dano máximo) de um golpe"""
+    low = damage_with_roll(level, move, attacker_stats, defender_stats, attacker_types, defender_types, roll=85)
+    high = damage_with_roll(level, move, attacker_stats, defender_stats, attacker_types, defender_types, roll=100)
+    return (low, high)
