@@ -7,7 +7,7 @@ from nuzlocke.damage import (
     select_stats,
     stab_multiplier,
 )
-from nuzlocke.models import BaseStats, Move
+from nuzlocke.models import BaseStats, Move, StatusCondition
 from nuzlocke.models import PokemonType as T
 
 ATTACKER = BaseStats(
@@ -115,3 +115,28 @@ def test_tackle_matches_damage_calculator():
 def test_water_gun_matches_damage_calculator():
     # Mesma fonte e mesmo setup, Water Gun com poder 40 e STAB: 20 a 24
     assert calculate_damage(50, WATER_GUN, MUDKIP_REAL, EEVEE_REAL, [T.WATER], [T.NORMAL]) == (20, 24)
+
+def test_burn_halves_physical_damage():
+    # base 19 // 2 = 9; + 2 = 11
+    assert damage_with_roll(
+        50, TACKLE, MUDKIP_REAL, EEVEE_REAL, [T.WATER], [T.NORMAL], 100, attacker_status=StatusCondition.BURN,
+    ) == 11
+
+def test_burn_does_not_affect_special_damage():
+    # Water gun vs Eevee: base: 22*40*70//85//50 = 14; + 2 = 16; STAB 16*15//10 = 24
+    assert damage_with_roll(
+        50, WATER_GUN, MUDKIP_REAL, EEVEE_REAL, [T.WATER], [T.NORMAL], 100, attacker_status=StatusCondition.BURN,
+    ) == 24
+
+def test_physical_damage_without_burn_is_higher():
+    # Mesmo golpe, sem queimadura: 19 + 2 = 21
+    assert damage_with_roll(
+        50, TACKLE, MUDKIP_REAL, EEVEE_REAL, [T.WATER], [T.NORMAL], 100,
+    ) == 21
+
+def test_calculate_damage_applies_burn():
+    # Tackle queimado vs Eevee: máximo 11 (roll 100); mínimo 11*85//100 = 9
+    assert calculate_damage(
+        50, TACKLE, MUDKIP_REAL, EEVEE_REAL, [T.WATER], [T.NORMAL],
+        attacker_status=StatusCondition.BURN,
+    ) == (9, 11)

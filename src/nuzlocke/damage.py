@@ -1,4 +1,4 @@
-from nuzlocke.models import BaseStats, Move, MoveCategory, PokemonType
+from nuzlocke.models import BaseStats, Move, MoveCategory, PokemonType, StatusCondition
 from nuzlocke.type_chart import TYPE_CHART
 
 
@@ -30,13 +30,17 @@ def damage_with_roll(
         attacker_types: list[PokemonType],
         defender_types: list[PokemonType],
         roll: int,
+        attacker_status: StatusCondition | None = None,
 ) -> int:
     """Dano de um golpe com fator aleatório fixado em `roll` (85 a 100)."""
 
     if move.category == MoveCategory.STATUS or move.power is None:
         return 0
     attack, defense = select_stats(move, attacker_stats, defender_stats)
-    damage = base_damage(level, move.power, attack, defense) + 2
+    damage = base_damage(level, move.power, attack, defense)
+    if attacker_status == StatusCondition.BURN and move.category == MoveCategory.PHYSICAL:
+        damage = damage // 2
+    damage = damage + 2
 
     if stab_multiplier(move.type, attacker_types) == 1.5:
         damage = damage * 15 // 10
@@ -53,8 +57,9 @@ def calculate_damage(
         defender_stats: BaseStats,
         attacker_types: list[PokemonType],
         defender_types: list[PokemonType],
+        attacker_status: StatusCondition | None = None,
 ) -> tuple[int, int]:
     """Devolve (dano mínimo, dano máximo) de um golpe"""
-    low = damage_with_roll(level, move, attacker_stats, defender_stats, attacker_types, defender_types, roll=85)
-    high = damage_with_roll(level, move, attacker_stats, defender_stats, attacker_types, defender_types, roll=100)
+    low = damage_with_roll(level, move, attacker_stats, defender_stats, attacker_types, defender_types, roll=85, attacker_status=attacker_status,)
+    high = damage_with_roll(level, move, attacker_stats, defender_stats, attacker_types, defender_types, roll=100, attacker_status=attacker_status,)
     return (low, high)

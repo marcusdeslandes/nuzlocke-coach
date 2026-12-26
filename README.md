@@ -24,6 +24,15 @@ Pokémon Emerald is a Gen 3 game, but public APIs return the **modern** data. Th
 - `data/type_chart_gen3.json`: the generated table, so the project does not need the internet to compute matchups.
 - `type_multiplier(move_type, defender_types)`: returns `0`, `0.25`, `0.5`, `1`, `2` or `4`.
 - `fetch_move(name)`: builds a `Move` from PokeAPI (Gen 3 corrections in progress).
+- Gen 3 damage calculation (min/max range), validated against a Gen 3 damage calculator:
+    STAB, type effectiveness, physical/special split by type, burn.
+
+## Not yet considered in damage
+- Critical hits and stat stages
+- Weather, screens (Reflect/Light Screen), held items
+- Abilities (Guts, Flash Fire, Levitate, Wonder Guard...)
+- Double battles
+- Fixed-damage moves (Seismic Toss, Dragon Rage, Night Shade)
 
 ## Project structure
 
