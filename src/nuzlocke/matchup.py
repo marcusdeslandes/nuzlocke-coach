@@ -1,6 +1,10 @@
 import math
 
-from nuzlocke.models import BaseStats, FirstMove
+from pydantic import BaseModel
+
+from nuzlocke.damage import calculate_damage
+from nuzlocke.models import BaseStats, FirstMove, Move, Pokemon
+from nuzlocke.type_chart import type_multiplier
 
 
 def hits_to_ko(damage_range: tuple[int, int], target_hp: int) -> tuple[int, int | None] | None:
@@ -27,3 +31,58 @@ def compare_speed(attacker_stats: BaseStats, defender_stats: BaseStats) -> First
     if defender_stats.speed > attacker_stats.speed:
         return FirstMove.DEFENDER
     return FirstMove.TIE
+
+class MoveOutcome(BaseModel):
+    move: str
+    damage_min: int
+    damage_max: int
+    hits_to_ko_min: int | None
+    hits_to_ko_max: int | None
+    type_multiplier: float
+
+class MatchupSummary(BaseModel):
+    first_move: FirstMove
+    attacker_outcome: MoveOutcome
+    defender_outcome: MoveOutcome
+
+def evaluate_move(attacker: Pokemon, move: Move, defender: Pokemon) -> MoveOutcome:
+    if attacker.stats is None or defender.stats is None:
+        raise ValueError("Both Pokemon need real stats")
+ 
+    damage_min, damage_max = calculate_damage(attacker.level, move, attacker.stats, defender.stats, attacker.species.types, defender.species.types, attacker.status_condition)
+    
+    hits = hits_to_ko((damage_min, damage_max), defender.current_hp)
+    if hits is None:
+        hits_min, hits_max = None, None
+    else:
+        hits_min, hits_max = hits
+
+    multiplier = type_multiplier(move.type, defender.species.types)
+
+    return MoveOutcome(
+        move=move.name,
+        damage_min=damage_min,
+        damage_max=damage_max,
+        hits_to_ko_min=hits_min,
+        hits_to_ko_max=hits_max,
+        type_multiplier=multiplier,
+    )
+
+def summarize_matchup(
+        attacker: Pokemon, attacker_move: Move,
+        defender: Pokemon, defender_move: Move
+) -> MatchupSummary:
+    """Resumo de uma luta: quem age primeiro e o resultado de cada golpe."""
+
+    if attacker.stats is None or defender.stats is None:
+        raise ValueError("Both Pokemon need real stats")
+
+    first_move = compare_speed(attacker.stats, defender.stats)
+    attacker_outcome = evaluate_move(attacker, attacker_move, defender)
+    defender_outcome = evaluate_move(defender, defender_move, attacker)
+
+    return MatchupSummary(
+        first_move=first_move, 
+        attacker_outcome=attacker_outcome, 
+        defender_outcome=defender_outcome,
+    )
