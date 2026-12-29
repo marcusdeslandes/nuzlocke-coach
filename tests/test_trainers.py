@@ -1,4 +1,5 @@
-from nuzlocke.trainers import load_trainers
+from nuzlocke.trainers import build_pokemon, load_trainers
+from nuzlocke.models import PokemonType
 
 
 def test_trainers_are_loaded():
@@ -24,3 +25,17 @@ def test_all_species_and_moves_exist():
             fetch_species(pokemon.species)      # 404 se o nome estive errado
             for move in pokemon.moves:
                 fetch_move(move)
+
+def test_build_roxannes_geodude():
+    geodude = load_trainers()[0].party[0]
+    pokemon = build_pokemon(geodude)
+    assert pokemon.level == 12
+    assert pokemon.current_hp == pokemon.max_hp
+    assert pokemon.stats.hp == pokemon.max_hp
+    assert len(pokemon.moves) == 4
+    assert pokemon.stats.hp == 35
+
+def test_geodude_types():
+    pokemon = build_pokemon(load_trainers()[0].party[0])
+    assert PokemonType.ROCK in pokemon.species.types
+    assert PokemonType.GROUND in pokemon.species.types

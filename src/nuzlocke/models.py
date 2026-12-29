@@ -149,6 +149,7 @@ class Pokemon(BaseModel):
     ability: str
     moves: list[Move] = Field(max_length=4)
     status_condition: StatusCondition | None = None
+    stats: BaseStats | None = None
 
     @model_validator(mode="after")
     def check_hp(self):
