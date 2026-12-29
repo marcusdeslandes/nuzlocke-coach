@@ -7,6 +7,7 @@ from nuzlocke.damage import (
     select_stats,
     stab_multiplier,
 )
+from nuzlocke.matchup import hits_to_ko
 from nuzlocke.models import BaseStats, Move, StatusCondition
 from nuzlocke.models import PokemonType as T
 
@@ -140,3 +141,17 @@ def test_calculate_damage_applies_burn():
         50, TACKLE, MUDKIP_REAL, EEVEE_REAL, [T.WATER], [T.NORMAL],
         attacker_status=StatusCondition.BURN,
     ) == (9, 11)
+
+def test_water_gun_is_a_guaranteed_ohko():
+    assert hits_to_ko((40, 48), 35) == (1, 1)
+
+def test_rock_throw_takes_three_or_four_hits():
+    # 37/15 = 2.47 -> 3; 37/12 = 3.08  -> 4
+    assert hits_to_ko((12, 15), 37) == (3, 4)
+
+def test_no_damage_returns_none():
+    assert hits_to_ko((0, 0), 35) is None
+
+def test_zero_min_damage_has_no_upper_bound():
+    # dano entre 0 e 1: o mínimo é 10 golpes; o máximo é indefinido
+    assert hits_to_ko((0, 1), 10) == (10, None)
