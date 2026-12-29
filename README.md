@@ -43,6 +43,7 @@ Verifying the real values against the pret/pokeemerald decompilation
 - `fetch_move(name)`: builds a `Move` from PokeAPI (Gen 3 corrections in progress).
 - Gen 3 damage calculation (min/max range), validated against a Gen 3 damage calculator:
     STAB, type effectiveness, physical/special split by type, burn.
+- hits_to_ko, compare_speed and summarize_matchup added.
 
 ## Not yet considered in damage
 - Critical hits and stat stages
