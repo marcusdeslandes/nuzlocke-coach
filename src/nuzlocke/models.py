@@ -204,3 +204,8 @@ class Trainer(BaseModel):
     badge: int | None = Field(default=None, ge=1, le=8)
     battle_type: BattleType
     party: list[TrainerPokemon]
+
+class FirstMove(str, Enum):
+    ATTACKER = "attacker"
+    DEFENDER = "defender"
+    TIE = "tie"
