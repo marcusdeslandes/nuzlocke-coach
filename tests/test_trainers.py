@@ -1,5 +1,5 @@
-from nuzlocke.trainers import build_pokemon, load_trainers
 from nuzlocke.models import PokemonType
+from nuzlocke.trainers import build_pokemon, load_trainers
 
 
 def test_trainers_are_loaded():
