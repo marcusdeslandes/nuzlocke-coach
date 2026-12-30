@@ -5,7 +5,7 @@ build-backend = "setuptools.build_meta"
 [project]
 name = "nuzlocke-coach"
 version = "0.1.0"
-dependencies = ["httpx", "pydantic"]
+dependencies = ["httpx", "pydantic", "openai"]
 
 [tool.setuptools.packages.find]
 where = ["src"]
