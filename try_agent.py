@@ -1,9 +1,6 @@
-import json
 import os
 
 from openai import OpenAI
-
-from nuzlocke.agent import run_tool
 
 MODEL = "openai/gpt-oss-120b"
 
