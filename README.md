@@ -71,7 +71,7 @@ Pokémon Emerald is a Gen 3 game, but public APIs return the **modern** data. Th
 - **Stat calculation:** real HP and stats from base stats, level, IVs, EVs and all 25 natures.
 - **Damage calculation** returning the minimum and maximum damage: STAB, type effectiveness (one type at a time, as the game truncates between them), physical/special split, burn. Validated against a Gen 3 damage calculator.
 - **Matchup helpers:** hits needed to KO, who moves first (Speed), and a full matchup summary.
-- **Trainer data** for Emerald (Roxanne, Brawly and Wattson), loaded and validated from `data/trainers_emerald.json`.
+- **Trainer data** for Emerald (all the gym leaders without elite four and champion), loaded and validated from `data/trainers_emerald.json`.
 - **LLM agent** with tool use in the terminal, with two tools: `get_trainer` and `matchup`.
 - Automated tests with `pytest`.
 

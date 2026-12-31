@@ -35,5 +35,73 @@
             {"species": "magneton", "level": 22, "moves": ["supersonic", "shock-wave", "thunder-wave", "sonic-boom"]},
             {"species": "manectric", "level": 24, "moves": ["quick-attack", "thunder-wave", "shock-wave", "howl"], "held_item": "sitrus-berry"}
         ]
+    },
+    {
+        "name": "Flannery",
+        "role": "gym_leader",
+        "location": "Lavaridge Town",
+        "badge": 4,
+        "battle_type": "single",
+        "party": [
+            {"species":"numel", "level": 24, "moves": ["overheat", "take-down", "magnitude", "sunny-day"]},
+            {"species":"slugma", "level": 24, "moves": ["overheat", "smog", "light-screen", "sunny-day"]},
+            {"species":"camerupt", "level": 26, "moves": ["overheat", "tackle", "sunny-day", "attract"]},
+            {"species":"torkoal", "level": 29, "moves": ["overheat", "sunny-day", "body-slam", "attract"], "held_item": "white-herb"}
+        ]
+    },
+    {
+        "name": "Norman",
+        "role": "gym_leader",
+        "location": "Petalburg City",
+        "badge": 5,
+        "battle_type": "single",
+        "party": [
+            {"species": "spinda", "level": 27, "moves": ["teeter-dance", "psybeam", "facade", "encore"]},
+            {"species": "vigoroth", "level": 27, "moves": ["slash", "facade", "encore", "faint-attack"]},
+            {"species": "linoone", "level": 29, "moves": ["slash", "belly-drum", "facade", "headbutt"]},
+            {"species": "slaking", "level": 31, "moves": ["counter", "yamn", "facade", "faint-attack"], "held_item": "sitrus-berry"}
+        ]
+    },
+    {
+        "name": "winona",
+        "role": "gym_leader",
+        "location": "Fortree City",
+        "badge": 6,
+        "battle_type": "single",
+        "party": [
+            {"species": "swablu", "level": 29, "moves": ["perish-song", "mirror-move", "safeguard", "aerial-ace"]},    
+            {"species": "tropius", "level": 29, "moves": ["sunny-day", "aerial-ace", "solar-beam", "synthesis"]},    
+            {"species": "pelipper", "level": 30, "moves": ["water-gun", "supersonic", "protect", "aerial-ace"]},    
+            {"species": "skarmory", "level": 31, "moves": ["sand-attack", "fury-attack", "steel-wing", "aerial-ace"]},    
+            {"species": "altaria", "level": 33, "moves": ["earthquake", "dragon-breath", "dragon-dance", "aerial-ace"], "held_item": "oran-berry"}   
+        ]
+    },
+    {
+        "name": "tate and liza",
+        "role": "gym_leader",
+        "location": "Mossdeep City",
+        "badge": 7,
+        "battle_type": "double",
+        "party": [
+            {"species": "claydol", "level": 41, "moves": ["earthquake", "ancient-power", "psychic", "light-screen"]},
+            {"species": "xatu", "level": 41, "moves": ["psychic", "sunny-day", "confuse-ray", "calm-mind"]},
+            {"species": "lunatone", "level": 42, "moves": ["light-screen", "psychic", "hypnosis", "calm-mind"], "held_item": "sitrus-berry"},
+            {"species": "solrock", "level": 42, "moves": ["sunny-day", "solar-beam", "psychic", "flamethrower"], "held_item": "sitrus-berry"}
+        ]
+    },
+    {
+        "name": "Juan",
+        "role": "gym_leader",
+        "location": "Sootopolis City",
+        "badge": 8,
+        "battle_type": "single",
+        "party": [
+            {"species": "luvdisc", "level": 41, "moves": ["water-pulse", "attract", "sweet-kiss", "flail"]},
+            {"species": "wishcash", "level": 41, "moves": ["rain-dance", "water-pulse", "amnesia", "earthquake"]},
+            {"species": "sealeo", "level": 43, "moves": ["encore", "body-slam", "aurora-beam", "water-pulse"]},
+            {"species": "crawdaunt", "level": 43, "moves": ["water-pulse", "crabhammer", "taunt", "leer"]},
+            {"species": "kingdra", "level": 46, "moves": ["water-pulse", "double-team", "ice-beam", "rest"], "held_item": "chesto-berry"}
+        ]
     }
+
 ]
