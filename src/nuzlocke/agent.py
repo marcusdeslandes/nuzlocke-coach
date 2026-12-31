@@ -3,7 +3,9 @@ import os
 
 from openai import OpenAI, RateLimitError
 
-from nuzlocke.tools import get_trainer, matchup
+from nuzlocke.tools import get_trainer, list_trainers, matchup
+
+DEBUG = os.environ.get("NUZLOCKE_DEBUG") == "1"
 
 MODEL = "openai/gpt-oss-120b"
 MAX_STEPS = 5
@@ -17,7 +19,10 @@ Regras:
 - Se o usuário mudar só o golpe, o nível ou o Pokémon, chame matchup de novo mantendo o resto do contexto da conversa.
 - Se uma ferramenta devolver erro, diga isso ao usuário. Se houver o campo available, informe as opções. Não invente dados.
 - Os resultados de matchup são estimativas: mencione as suposições (IVs, natureza) em uma frase.
-- Se faltar algum dado para chamar a ferramenta, pergunte ao usuário."""
+- Se faltar algum dado para chamar a ferramenta, pergunte ao usuário.
+- Para saber quais treinadores existem, use list_trainers. Nunca cite treinadores, cidades, insígnias, níveis ou golpes que não tenham vindo de uma ferramenta nesta conversa.
+- Se o usuário perguntar por algo fora dos dados (outros líderes, o rival, a Elite Four), diga que ainda não há dados e liste só o que list_trainers devolver.
+"""
 
 TOOLS = [
     {
@@ -89,10 +94,24 @@ TOOLS = [
             },
         },
     },
+    {            
+        "type": "function",
+        "function": {
+            "name": "list_trainers",
+            "description": (
+                "Lists every trainer that has data available (name, role, location, "
+                "badge, team size). Use it when the user asks which trainers or "
+                "gym leaders you know, or before answering about a trainer you are "
+                "not sure exists."
+            ),
+            "parameters": {"type": "object", "properties": {}},
+        },
+    },
 ]
 
 TOOL_FUNCTIONS = {
     "get_trainer": get_trainer,
+    "list_trainers": list_trainers,
     "matchup": matchup,
 }
 

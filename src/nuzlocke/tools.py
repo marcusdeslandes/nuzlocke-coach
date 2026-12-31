@@ -16,7 +16,7 @@ def _find_trainer(name: str):
 def _trainer_not_found(name: str) -> dict:
     return {
         "error": f"trainer '{name}' not found",
-        "avaisairlable": [t.name for t in load_trainers()]
+        "available": [t.name for t in load_trainers()]
     }
 
 def get_trainer(name: str) -> dict:
@@ -25,6 +25,20 @@ def get_trainer(name: str) -> dict:
     if trainer is None:
         return _trainer_not_found(name)
     return trainer.model_dump(mode="json")
+
+def list_trainers() -> dict:
+    """Lista os treinadores disponíveis, com função, local e insígnia."""
+    result = []
+    for trainer in load_trainers():
+        result.append({
+            "name": trainer.name,
+            "role": trainer.role.value,
+            "location": trainer.location,
+            "badge": trainer.badge,
+            "party_size": len(trainer.party)
+        })
+    return {"trainers": result}
+
 
 def matchup(trainer: str, slot: int, species: str, level: int, move: str) -> dict:
     """Resumo da luta entre o seu pokemon e um pokemon do treinador."""

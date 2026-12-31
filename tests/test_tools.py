@@ -1,4 +1,5 @@
-from nuzlocke.tools import get_trainer, matchup
+import json
+from nuzlocke.tools import get_trainer, matchup, list_trainers
 
 
 def test_get_trainer_returns_roxanne():
@@ -34,3 +35,15 @@ def test_matchup_slot_out_of_range_returns_error():
 def test_matchup_unknown_species_returns_error():
     assert "error" in matchup("Roxanne", 1, "naoexiste", 12, "water-gun")
 
+def test_list_trainers_includes_known_trainers():
+    names = [t["name"] for t in list_trainers()["trainers"]]
+    assert "Roxanne" in names
+    assert "Brawly" in names
+
+def test_list_trainers_has_excpected_fields():
+    first = list_trainers()["trainers"][0]
+    assert set(first) == {"name", "role", "location", "badge", "party_size"}
+    assert first["role"] == "gym_leader"
+
+def test_list_trainers_in_json_serializable():
+    json.dumps(list_trainers())
