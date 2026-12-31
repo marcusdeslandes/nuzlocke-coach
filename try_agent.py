@@ -1,6 +1,9 @@
+import json
 import os
 
 from openai import OpenAI
+
+from nuzlocke.agent import run_tool
 
 MODEL = "openai/gpt-oss-120b"
 
@@ -14,4 +17,5 @@ response = client.chat.completions.create(
     messages=[{"role": "user", "content": "Diga olá em uma frase."}],
 )
 
-print(response.choices[0].message.content)
+# print(response.choices[0].message.content)
+
