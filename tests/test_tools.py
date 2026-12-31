@@ -1,5 +1,6 @@
 import json
-from nuzlocke.tools import get_trainer, matchup, list_trainers
+
+from nuzlocke.tools import get_trainer, list_trainers, matchup
 
 
 def test_get_trainer_returns_roxanne():
