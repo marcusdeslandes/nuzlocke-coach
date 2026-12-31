@@ -16,7 +16,7 @@ def _find_trainer(name: str):
 def _trainer_not_found(name: str) -> dict:
     return {
         "error": f"trainer '{name}' not found",
-        "available": [t.name for t in load_trainers()]
+        "avaisairlable": [t.name for t in load_trainers()]
     }
 
 def get_trainer(name: str) -> dict:

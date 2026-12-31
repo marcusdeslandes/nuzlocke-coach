@@ -1,4 +1,4 @@
-from nuzlocke.models import PokemonType
+from nuzlocke.models import PokemonType, TrainerRole
 from nuzlocke.trainers import build_pokemon, load_trainers
 
 
@@ -39,3 +39,17 @@ def test_geodude_types():
     pokemon = build_pokemon(load_trainers()[0].party[0])
     assert PokemonType.ROCK in pokemon.species.types
     assert PokemonType.GROUND in pokemon.species.types
+
+def test_brawly_has_expected_party():
+    # Fonte: Bulbapedia, Brawly, seção Pokemon Emerald
+    brawly = {t.name: t for t in load_trainers()}["Brawly"]
+    assert brawly.badge == 2
+    assert [p.level for p in brawly.party] == [16, 16, 19]
+
+def test_trainer_name_are_unique():
+    names = [t.name for t in load_trainers()]
+    assert len(names) == len(set(names))
+
+def test_gym_badges_are_unique():
+    badges = [t.badge for t in load_trainers() if t.role == TrainerRole.GYM_LEADER]
+    assert len(badges) == len(set(badges))
