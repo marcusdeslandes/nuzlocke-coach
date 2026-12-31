@@ -53,3 +53,16 @@ def test_trainer_name_are_unique():
 def test_gym_badges_are_unique():
     badges = [t.badge for t in load_trainers() if t.role == TrainerRole.GYM_LEADER]
     assert len(badges) == len(set(badges))
+
+def test_wattson_has_expected_party():
+    # Fonte: Bulbapedia, Wattson, seção Pokémon Emerald
+    wattson = {t.name: t for t in load_trainers()}["Wattson"]
+    assert wattson.badge == 3
+    assert wattson.location == "Mauville City"
+    assert [p.species for p in wattson.party] == ["voltorb", "electrike", "magneton", "manectric"]
+    assert [p.level for p in wattson.party] == [20, 20, 22, 24]
+
+def test_wattsons_magneton_is_electric_steel():
+    wattson = {t.name: t for t in load_trainers()}["Wattson"]
+    magneton = build_pokemon(wattson.party[2])
+    assert set(magneton.species.types) == {PokemonType.ELECTRIC, PokemonType.STEEL}

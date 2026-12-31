@@ -22,5 +22,18 @@
             {"species": "meditite", "level": 16, "moves": ["focus-punch", "light-screen", "reflect", "bulk-up"]},
             {"species": "makuhita", "level": 19, "moves": ["arm-thrust", "vital-throw", "reversal", "bulk-up"], "held_item": "sitrus-berry"}
         ]
+    },
+    {
+        "name": "Wattson",
+        "role": "gym_leader",
+        "location": "Mauville City",
+        "badge": 3,
+        "battle_type": "single",
+        "party": [
+            {"species": "voltorb", "level": 20, "moves": ["rollout", "spark", "self-destruct", "shock-wave"]},
+            {"species": "electrike", "level": 20, "moves": ["shock-wave", "leer", "quick-attack", "howl"]},
+            {"species": "magneton", "level": 22, "moves": ["supersonic", "shock-wave", "thunder-wave", "sonic-boom"]},
+            {"species": "manectric", "level": 24, "moves": ["quick-attack", "thunder-wave", "shock-wave", "howl"], "held_item": "sitrus-berry"}
+        ]
     }
 ]
