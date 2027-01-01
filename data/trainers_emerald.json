@@ -57,9 +57,9 @@
         "battle_type": "single",
         "party": [
             {"species": "spinda", "level": 27, "moves": ["teeter-dance", "psybeam", "facade", "encore"]},
-            {"species": "vigoroth", "level": 27, "moves": ["slash", "facade", "encore", "faint-attack"]},
+            {"species": "vigoroth", "level": 27, "moves": ["slash", "facade", "encore", "feint-attack"]},
             {"species": "linoone", "level": 29, "moves": ["slash", "belly-drum", "facade", "headbutt"]},
-            {"species": "slaking", "level": 31, "moves": ["counter", "yamn", "facade", "faint-attack"], "held_item": "sitrus-berry"}
+            {"species": "slaking", "level": 31, "moves": ["counter", "yawn", "facade", "feint-attack"], "held_item": "sitrus-berry"}
         ]
     },
     {
@@ -97,7 +97,7 @@
         "battle_type": "single",
         "party": [
             {"species": "luvdisc", "level": 41, "moves": ["water-pulse", "attract", "sweet-kiss", "flail"]},
-            {"species": "wishcash", "level": 41, "moves": ["rain-dance", "water-pulse", "amnesia", "earthquake"]},
+            {"species": "whiscash", "level": 41, "moves": ["rain-dance", "water-pulse", "amnesia", "earthquake"]},
             {"species": "sealeo", "level": 43, "moves": ["encore", "body-slam", "aurora-beam", "water-pulse"]},
             {"species": "crawdaunt", "level": 43, "moves": ["water-pulse", "crabhammer", "taunt", "leer"]},
             {"species": "kingdra", "level": 46, "moves": ["water-pulse", "double-team", "ice-beam", "rest"], "held_item": "chesto-berry"}
