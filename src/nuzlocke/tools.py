@@ -1,8 +1,7 @@
 import httpx
 from pydantic import ValidationError
 
-from nuzlocke.damage import calculate_damage
-from nuzlocke.matchup import summarize_matchup
+from nuzlocke.matchup import pick_enemy_move, summarize_matchup
 from nuzlocke.trainers import TrainerPokemon, build_pokemon, load_trainers
 
 
@@ -62,19 +61,14 @@ def matchup(trainer: str, slot: int, species: str, level: int, move: str) -> dic
     except ValidationError as exc:
         return {"error": f"invalid input: {exc.errors()[0]['msg']}"}
 
-    enemy_move = max(
-        enemy.moves,
-        key=lambda m: calculate_damage(
-            enemy.level, m, enemy.stats, mine.stats, enemy.species.types, mine.species.types,
-        )[1],
-    )
+    enemy_move = pick_enemy_move(enemy, mine)
 
     summary = summarize_matchup(mine, mine.moves[0], enemy, enemy_move)
 
     result = summary.model_dump(mode="json")
     result["assumptions"] = (
-        "Your pokemon is assumed to have IVs 31, Evs 0 and a neutral nature; "
-        "the enemy uses the move with the highest max damage against you."
+        "The enemy uses the move with the highest max damage against you, ; "
+        "ignoring self-KO moves."
     )
 
     return result

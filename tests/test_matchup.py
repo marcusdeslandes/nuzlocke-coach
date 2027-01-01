@@ -3,10 +3,11 @@ from nuzlocke.matchup import (
     compare_speed,
     evaluate_move,
     hits_to_ko,
+    pick_enemy_move,
     summarize_matchup,
 )
-from nuzlocke.models import BaseStats
-from nuzlocke.trainers import TrainerPokemon, build_pokemon, load_trainers
+from nuzlocke.models import BaseStats, TrainerPokemon
+from nuzlocke.trainers import build_pokemon, load_trainers
 
 
 def test_water_gun_is_a_guaranteed_ohko():
@@ -68,3 +69,21 @@ def test_immune_move_has_no_hits_to_ko():
     assert outcome.damage_max == 0
     assert outcome.hits_to_ko_min is None
     assert outcome.hits_to_ko_max is None
+
+def test_enemy_does_not_pick_self_destruct():
+    wattson = {t.name: t for t in load_trainers()}["Wattson"]
+    voltorb = build_pokemon(wattson.party[0])
+    marshtomp = build_pokemon(
+        TrainerPokemon(species="marshtomp", level=20, moves=["water-gun"])
+    )
+    assert pick_enemy_move(voltorb, marshtomp).name != "self-destruct"
+
+
+def test_enemy_uses_self_destruct_if_it_is_the_only_move():
+    voltorb = build_pokemon(
+        TrainerPokemon(species="voltorb", level=20, moves=["self-destruct"])
+    )
+    marshtomp = build_pokemon(
+        TrainerPokemon(species="marshtomp", level=20, moves=["water-gun"])
+    )
+    assert pick_enemy_move(voltorb, marshtomp).name == "self-destruct"
